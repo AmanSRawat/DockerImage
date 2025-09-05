@@ -27,7 +27,7 @@ jobs:
         
         -   name: Run tests
             run: |
-                pythest
+                pytest
     
     build-and-publish:
         needs: build-and-test
@@ -50,6 +50,7 @@ jobs:
             uses: docker/build-push-action@v4
             with:
                 context: .
+                file: ./DockerFile
                 push: true
                 tags: ${{secrets.DOCKER_USERNAME}}/flask-app:latest
 
